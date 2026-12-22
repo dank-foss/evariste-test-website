@@ -11,6 +11,9 @@ markup:
   highlight:
     lineNos: false
     noClasses: false
+  goldmark:
+    renderer:
+      unsafe: true
 
 params:
   description: Website for ÉvaristeIIITDihh
