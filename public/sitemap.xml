@@ -2,17 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:1313/tags/4noobs/</loc>
+    <lastmod>2026-11-22T18:31:52+05:30</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/latex/</loc>
+    <lastmod>2026-11-22T18:31:52+05:30</lastmod>
+  </url><url>
     <loc>http://localhost:1313/blogs/latex-for-noobs/</loc>
     <lastmod>2026-11-22T18:31:52+05:30</lastmod>
   </url><url>
-    <loc>http://localhost:1313/blogs/research_for_undergrads/</loc>
-    <lastmod>2026-10-03T02:24:58+05:30</lastmod>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-11-22T18:31:52+05:30</lastmod>
   </url><url>
     <loc>http://localhost:1313/blogs/iiitd_and_math/</loc>
     <lastmod>2026-10-03T02:24:45+05:30</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/blogs/gauss/</loc>
-    <lastmod>2026-10-03T02:24:36+05:30</lastmod>
   </url><url>
     <loc>http://localhost:1313/blogs/evariste/</loc>
     <lastmod>2026-10-03T02:24:30+05:30</lastmod>
@@ -35,8 +38,34 @@
     <loc>http://localhost:1313/about/</loc>
     <lastmod>2026-10-02T21:00:22+05:30</lastmod>
   </url><url>
+    <loc>http://localhost:1313/tags/past-paper/</loc>
+  </url><url>
     <loc>http://localhost:1313/series/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/</loc>
+    <loc>http://localhost:1313/past-papers/spt_10/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/spt_11/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/spt_14/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/spt_15/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/spt_16/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/spt_17/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/zpc_24/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/zpc_25/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/zpc_26/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/zpc_27/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/zpc_28/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/zpc_29/</loc>
+  </url><url>
+    <loc>http://localhost:1313/past-papers/zpc_30/</loc>
   </url>
 </urlset>

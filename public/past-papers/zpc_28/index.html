@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZPC 28</title>
+    <meta charset="utf-8"><meta name="description" content="ZPC 28 - ÉvaristeIIITDihh">
+    <meta name="author" content="ÉvaristeIIITDihh">
+    <link rel="canonical" href="http://localhost:1313/past-papers/zpc_28/">
+
+    
+
+
+    <meta property="og:url" content="http://localhost:1313/past-papers/zpc_28/">
+	<meta property="og:site_name" content="ÉvaristeIIITDihh">
+	<meta property="og:title" content="ZPC 28">
+	<meta property="og:description" content="Website for ÉvaristeIIITDihh">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="past-papers">
+		<meta property="article:tag" content="Past-Paper">
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="ZPC 28">
+	<meta name="twitter:description" content="Website for ÉvaristeIIITDihh">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Past Papers",
+      "item": "http://localhost:1313/past-papers/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "ZPC 28",
+      "item": "http://localhost:1313/past-papers/zpc_28/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ZPC 28",
+  "name": "ZPC 28",
+  "description": "",
+  "keywords": [
+    "past-paper"
+  ],
+  "articleBody": " Please read the following instructions carefully before proceeding further:\nThe test is of 2 hours. It will end sharp at 8:00 pm.\nRelevant reading material for all the questions has been provided in the document itself.\nIf you are stuck on a question that you cannot figure out, move on. Nothing good ever comes out of being hung up on something.\nPlease feel free to contact the invigilators in case of any queries.\nWe will provide hints to questions in the last hour, depending on the participation and responses.\nAll the best. GL HF :)\nGenerating Functions A (one-variable) generating function for a sequence $a_{0}, a_{1}, a_{2}, \\ldots$ is the formal power series $a_{0}+a_{1} x+a_{2} x^{2}+\\cdots$. Generating functions are useful for solving recurrences, counting certain combinatorial objects, and even just finding a nice formula for the generating function itself.\nThe classic example of a generating function identity is\n$$\\frac{1}{1-x}=1+x+x^{2}+x^{3}+\\cdots$$\nOrdinarily, we think of this as the geometric series formula, which converges for $|x|\u003c1$, but in the world of generating functions we are more concerned with the coefficients of the series than with the values of $x$.\nDefinition. A formal power series over the variable $x$ is simply an expression of the form $c_{0}+c_{1} x+c_{2} x^{2}+\\cdots=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ where each $c_{i}$ is a complex number. ${ }^{1}$\nWe define addition and multiplication of formal power series as follows:\n$$\\begin{gathered} \\sum_{i=0}^{\\infty} a_{i} x^{i}+\\sum_{i=0}^{\\infty} b_{i} x^{i}=\\sum_{i=0}^{\\infty}\\left(a_{i}+b_{i}\\right) x^{i} \\ \\left(\\sum_{i=0}^{\\infty} a_{i} x^{i}\\right) \\cdot\\left(\\sum_{i=0}^{\\infty} a_{i} x^{i}\\right)=\\sum_{n=0}^{\\infty}\\left(\\sum_{i=0}^{n} a_{i} b_{n-i}\\right) x^{n} \\end{gathered}$$\nExercise. Use the definition of formal power series multiplication to prove that the identity\n$$\\frac{1}{1-x}=1+x+x^{2}+x^{3}+\\cdots$$\nholds when thought of as formal power series over $x$.\nWe also define the derivative of a formal power series by\n$$\\frac{d}{d x}\\left(\\sum_{n=0}^{\\infty} a_{n} x^{n}\\right)=\\sum_{i=1}^{\\infty} n a_{n} x^{n-1} .$$\nThe derivative behaves exactly like ordinary derivatives from calculus.\n${ }^{1}$ We will usually, however, encounter the case where each $c_{i}$ is an integer. Exercise. Let $F(x)$ and $G(x)$ be generating functions (formal power series over $x$ ). Use the rules for formal manipulation of power series to prove that the derivative satisfies:\n- $\\frac{d}{d x}(F(x)+G(x))=\\frac{d}{d x} F(x)+\\frac{d}{d x} G(x)$\n- $\\frac{d}{d x}(F(x) G(x))=G(x) \\cdot \\frac{d}{d x} F(x)+F(x) \\cdot \\frac{d}{d x} G(x)$\n- $\\frac{d}{d x}(F(x) / G(x))=\\left(G(x) \\frac{d}{d x} F(x)-F(x) \\frac{d}{d x} G(x)\\right) / G(x)^{2}$.\nTaking derivatives enables us to find new generating functions from old ones. For instance, taking the derivative of both sides of the geometric series formula yields\n$$\\frac{1}{(1-x)^{2}}=1+2 x+3 x^{2}+4 x^{3}+5 x^{4}+\\cdots .$$\nThis, in fact, holds for $|x|\u003c1$, which is somewhat harder to show.\nUsing generating functions to solve recurrences Suppose we wish to find an explicit formula for the $n$th Fibonnacci number $F_{n}$, where $F_{0}=0, F_{1}=1$, and $F_{n}=F_{n-1}+F_{n-2}$ for all $n \\geq 2$. Consider the generating function\n$$G(x)=\\sum_{n=0}^{\\infty} F_{n} x^{n}$$\nWe can manipulate this to take advantage of the recursion: we have\n$$G(x)-x G(x)-x^{2} G(x)=F_{0}+F_{1} x-F_{0} x+\\sum_{n=2}^{\\infty}\\left(F_{n}-F_{n-1}-F_{n-2}\\right) x^{n}=x .$$\nThus $G(x)=x /\\left(1-x-x^{2}\\right)$. Using partial fractions and expanding each term as a geometric series, we find that\n$$G(x)=\\sum_{n=0}^{\\infty} \\frac{1}{\\sqrt{5}}\\left(\\left(\\frac{1+\\sqrt{5}}{2}\\right)^{n}-\\left(\\frac{1-\\sqrt{5}}{2}\\right)^{n}\\right) x^{n},$$\nand so $F_{n}=\\frac{1}{\\sqrt{5}}\\left(\\left(\\frac{1+\\sqrt{5}}{2}\\right)^{n}-\\left(\\frac{1-\\sqrt{5}}{2}\\right)^{n}\\right)$.\nIn general, the generating function for any linear recurrence of the form\n$$A_{n}=c_{1} A_{n-1}+c_{2} A_{n-2}+\\cdots+c_{k} A_{n-k}$$\ncan be written as a rational function of $x$, obtained by multiplying it by the characteristic polynomial\n$$1-c_{1} x-c_{2} x^{2}-\\cdots-c_{k} x^{k}$$\nand using the initial conditions to solve for the generating function. We can then use partial fraction decomposition and the geometric series formula to find an explicit formula for the $n$th coefficient.\nExponential generating functions The exponential generating function for the sequence $\\left{a_{i}\\right}{i=0}^{\\infty}$ is the series $\\sum{n=0}^{\\infty} \\frac{a_{n}}{n !} x^{n}$. Their product behaves somewhat differently from that of ordinary generating functions:\n$$\\left(\\sum_{n=0}^{\\infty} \\frac{a_{n}}{n !} x^{n}\\right) \\cdot\\left(\\sum_{n=0}^{\\infty} \\frac{b_{n}}{n !} x^{n}\\right)=\\sum_{n=0}^{\\infty} \\frac{1}{n !}\\left(\\sum_{k=0}^{n}\\left(\\begin{array}{l} n \\ k \\end{array}\\right) a_{k} b_{n-k}\\right) x^{n}$$\nWe define $e^{x}, \\sin (x)$, and $\\cos (x)$ to be the exponential generating functions shown below. Interpreting these as formal power series, they satisfy all the trigonometric identities one would expect.\n- $e^{x}=\\sum_{n=0}^{\\infty} \\frac{1}{n !} x^{n}$\n- $\\sin (x)=\\sum_{n=0}^{\\infty}(-1)^{n} \\frac{1}{(2 n+1) !} x^{2 n+1}$\n- $\\cos (x)=\\sum_{n=0}^{\\infty}(-1)^{n} \\frac{1}{(2 n) !} x^{2 n}$\nExercise. Using the definition of $e^{x}$ as a formal power series, show that $e^{x} e^{y}=e^{x+y}$.\nProblems Find the generating function for each of the following sequences, and use it to find an explicit formula for $a_{n}$ :\nProve that: $$\\sum_{\\substack{i+j=n \\ i, j \\geq 0}}\\left(\\begin{array}{c} 2 i \\ i \\end{array}\\right)\\left(\\begin{array}{c} 2 j \\ j \\end{array}\\right)=4^{n}$$\nThe key here is realizing that this summation is the coefficient of $x^n$ in the multiplication of two identical generating functions for sequences, where each term $a_n={2n \\choose n}$, so the generating function of the LHS is the square of the generating function for $a_n$.\nAssuming there exists $a \\in \\mathbb{R}$ and $n \\in \\mathbb{R}$ such that:\n$\\displaystyle (1+ax)^n=\\sum_{n=0}^{\\infty} {2n \\choose n} x^n=\\sum_{n=0}^{\\infty} \\frac{2n!}{n!n!} x^n$\nDifferentiating we get: $\\displaystyle na(1+ax)^{n-1}=\\sum_{n=1}^{\\infty} \\frac{2n!n}{n!n!} x^{n-1}$\nDifferentiating again: $\\displaystyle n(n-1)a^2(1+ax)^{n-2}=\\sum_{n=2}^{\\infty} \\frac{2n!n(n-1)}{n!n!} x^{n-2}$\n$\\implies$ $na=2$ and $n(n-1)a^2=12$ at $x=0$\n$\\implies$ $a=-4$ and $n=-1/2$\nThe generating function for $a_n={2n \\choose n}$ is $f(x)=\\frac{1}{\\sqrt{1-4x}}$ and the generating function that we require is $f^{2}(x)=\\frac{1}{1-4x}$\nBut $\\frac{1}{1-4x}=1+4x+(4x)^2+(4x)^3+\\dots$, based on which we can show that the coefficient of $x^n$ is $4^n$\nFind the number of subsets of ${1,2, \\ldots, 2000}$, the sum of whose elements is divisible by 5 .\nStackExchange Answer\nLet $n$ be a positive integer. Find the number of polynomials $P(x)$ with coefficients in ${0,1,2,3}$ such that $P(2)=n$.\nStackExchange Answer\nLet $p$ be an odd prime. Find the number of subsets $A$ of ${1,2, \\ldots, 2 p}$ such that:\n$A$ has exactly $p$ elements, and\nthe sum of all the elements of $A$ is divisible by $p$.\nStackExchange Answer\n$$\\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square$$\n",
+  "wordCount" : "936",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Evariste"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://localhost:1313/past-papers/zpc_28/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ÉvaristeIIITDihh",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "http://localhost:1313/sqrt.svg"
+    }
+  }
+}
+</script>
+    <link rel="icon" href="/sqrt.svg" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/sqrt.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css"
+    integrity="sha384-R4558gYOUz8mP9YWpZJjofhk+zx0AS11p36HnD2ZKj/6JR5z27gSSULCNHIRReVs" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"
+    integrity="sha384-z1fJDqw8ZApjGO3/unPWUPsIymfsJmyrDVWC8Tv/a1HeOtGmkwNd/7xUS0Xcnvsx"
+    crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-+XBljXPPiv+OzfbB3cVmLHf4hdUFHlWNZN5spNQ7rmHTXpd7WvJum6fIACpNNfIR"
+    crossorigin="anonymous"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+            
+            
+            delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\(', right: '\\)', display: false },
+                { left: '\\[', right: '\\]', display: true },
+                { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+                { left: "\\begin{align}", right: "\\end{align}", display: true },
+                { left: "\\begin{alignat}", right: "\\end{alignat}", display: true },
+                { left: "\\begin{gather}", right: "\\end{gather}", display: true },
+                { left: "\\begin{CD}", right: "\\end{CD}", display: true }
+            ],
+            
+            throwOnError: false,
+            trust: (context) => ['\\htmlId', '\\href'].includes(context.command),
+            macros: {
+                "\\eqref": "\\href{###1}{(\\text{#1})}",
+                "\\ref": "\\href{###1}{\\text{#1}}",
+                "\\label": "\\htmlId{#1}{}"
+            }
+        });
+    });
+</script>
+
+    
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
+
+    
+    
+    <link rel="stylesheet" href="/css/main.min.fdab5c22e7d9ea278f9db48a5435dc983ffff285438f6571e2f70abe4c437317.css" integrity="sha256-/atcIufZ6iePnbSKVDXcmD//8oVDj2Vx4vcKvkxDcxc=" crossorigin="anonymous" media="screen" />
+
+    <script>(()=>{var t="data-dark-mode",n=t||"data-dark-mode",s=window.matchMedia?.("(prefers-color-scheme: dark)").matches??!1,e=null;try{e=window.localStorage.getItem("theme")}catch{}e==="dark"||e===null&&s?(document.documentElement.setAttribute(n,""),document.documentElement.style.colorScheme="dark"):document.documentElement.style.colorScheme="light"})()</script>
+    </head>
+<body id="top">
+      <main class="wrapper"><nav class="navigation">
+    <section class="container">
+        <a class="navigation-brand" href="/">
+            Hom(É)
+        </a>
+        
+        <button class="menu-button float-right" id="menu-toggle" type="button"
+            aria-label="Toggle navigation menu" aria-controls="navigation-list" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="navigation-list" id="navigation-list">
+            
+            
+            <li class="navigation-item navigation-menu">
+                <a class="navigation-link" href="/blogs">blog</a>
+            </li>
+            
+            <li class="navigation-item navigation-menu">
+                <a class="navigation-link" href="/members">members</a>
+            </li>
+            
+            <li class="navigation-item navigation-menu">
+                <a class="navigation-link" href="/past-papers">past-papers</a>
+            </li>
+            
+            <li class="navigation-item navigation-menu">
+                <a class="navigation-link" href="/about">about</a>
+            </li>
+            
+            
+
+            <li class="navigation-item menu-separator">
+                <span>|</span>
+            </li>
+
+            
+            
+            <li class="navigation-item navigation-social">
+                <a class="navigation-link" href="https://github.com/username"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+            </li>
+            
+            
+
+            <li class="navigation-item navigation-dark">
+                <button id="mode" type="button" aria-label="Toggle light or dark theme" aria-pressed="false">
+                    <span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+                    <span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+                </button>
+            </li>
+
+            
+        </ul>
+        
+    </section>
+</nav>
+<div id="content">
+<article class="blog-single">
+  <header class="blog-title">
+    <h1>ZPC 28</h1>
+  </header>
+
+  <p class="blog-meta">
+  <small>
+    January 1, 1&nbsp;· 936 words&nbsp;· 5 min</small>
+
+  <small>
+      
+      ·
+      
+      
+      <a href="http://localhost:1313/tags/past-paper/">Past-Paper</a>
+      
+    </small>
+  
+</p>
+
+
+  <div class="article-layout has-toc">
+  
+  <aside class="blog-toc" aria-label="Table of Contents">
+    
+<nav class="toc-container" aria-label="Table of Contents">
+    <details open>
+        <summary><strong>Table of Contents</strong></summary>
+        <div class="toc-content">
+            <nav id="TableOfContents"></nav>
+        </div>
+    </details>
+</nav>
+
+
+  </aside>
+  
+
+  <section class="blog-content" data-enable-image-zoom="true"><hr>
+<p>Please read the following instructions carefully before proceeding
+further:</p>
+<ol>
+<li>
+<p>The test is of 2 hours. It will end <em>sharp</em> at <strong>8:00 pm</strong>.</p>
+</li>
+<li>
+<p>Relevant reading material for all the questions has been provided in
+the document itself.</p>
+</li>
+<li>
+<p>If you are stuck on a question that you cannot figure out, move on.
+Nothing good ever comes out of being hung up on something.</p>
+</li>
+<li>
+<p>Please feel free to contact the invigilators in case of any queries.</p>
+</li>
+<li>
+<p>We will provide hints to questions in the last hour, depending on
+the participation and responses.</p>
+</li>
+<li>
+<p>All the best. GL HF :)</p>
+</li>
+</ol>
+<h1 id="generating-functions">Generating Functions</h1>
+<p>A (one-variable) generating function for a sequence
+$a_{0}, a_{1}, a_{2}, \ldots$ is the formal power series
+$a_{0}+a_{1} x+a_{2} x^{2}+\cdots$. Generating functions are useful for
+solving recurrences, counting certain combinatorial objects, and even
+just finding a nice formula for the generating function itself.</p>
+<p>The classic example of a generating function identity is</p>
+<p>$$\frac{1}{1-x}=1+x+x^{2}+x^{3}+\cdots$$</p>
+<p>Ordinarily, we think of this as the geometric series formula, which
+converges for $|x|&lt;1$, but in the world of generating functions we are
+more concerned with the coefficients of the series than with the values
+of $x$.</p>
+<p>Definition. A formal power series over the variable $x$ is simply an
+expression of the form
+$c_{0}+c_{1} x+c_{2} x^{2}+\cdots=\sum_{i=0}^{\infty} c_{i} x^{i}$ where
+each $c_{i}$ is a complex number. ${ }^{1}$</p>
+<p>We define addition and multiplication of formal power series as follows:</p>
+<p>$$\begin{gathered}
+\sum_{i=0}^{\infty} a_{i} x^{i}+\sum_{i=0}^{\infty} b_{i} x^{i}=\sum_{i=0}^{\infty}\left(a_{i}+b_{i}\right) x^{i} \
+\left(\sum_{i=0}^{\infty} a_{i} x^{i}\right) \cdot\left(\sum_{i=0}^{\infty} a_{i} x^{i}\right)=\sum_{n=0}^{\infty}\left(\sum_{i=0}^{n} a_{i} b_{n-i}\right) x^{n}
+\end{gathered}$$</p>
+<p>Exercise. Use the definition of formal power series multiplication to
+prove that the identity</p>
+<p>$$\frac{1}{1-x}=1+x+x^{2}+x^{3}+\cdots$$</p>
+<p>holds when thought of as formal power series over $x$.</p>
+<p>We also define the derivative of a formal power series by</p>
+<p>$$\frac{d}{d x}\left(\sum_{n=0}^{\infty} a_{n} x^{n}\right)=\sum_{i=1}^{\infty} n a_{n} x^{n-1} .$$</p>
+<p>The derivative behaves exactly like ordinary derivatives from calculus.</p>
+<p>${ }^{1}$ We will usually, however, encounter the case where each
+$c_{i}$ is an integer. Exercise. Let $F(x)$ and $G(x)$ be generating
+functions (formal power series over $x$ ). Use the rules for formal
+manipulation of power series to prove that the derivative satisfies:</p>
+<p>- $\frac{d}{d x}(F(x)+G(x))=\frac{d}{d x} F(x)+\frac{d}{d x} G(x)$</p>
+<p>-
+$\frac{d}{d x}(F(x) G(x))=G(x) \cdot \frac{d}{d x} F(x)+F(x) \cdot \frac{d}{d x} G(x)$</p>
+<p>-
+$\frac{d}{d x}(F(x) / G(x))=\left(G(x) \frac{d}{d x} F(x)-F(x) \frac{d}{d x} G(x)\right) / G(x)^{2}$.</p>
+<p>Taking derivatives enables us to find new generating functions from old
+ones. For instance, taking the derivative of both sides of the geometric
+series formula yields</p>
+<p>$$\frac{1}{(1-x)^{2}}=1+2 x+3 x^{2}+4 x^{3}+5 x^{4}+\cdots .$$</p>
+<p>This, in fact, holds for $|x|&lt;1$, which is somewhat harder to show.</p>
+<h1 id="using-generating-functions-to-solve-recurrences">Using generating functions to solve recurrences</h1>
+<p>Suppose we wish to find an explicit formula for the $n$th Fibonnacci
+number $F_{n}$, where $F_{0}=0, F_{1}=1$, and $F_{n}=F_{n-1}+F_{n-2}$
+for all $n \geq 2$. Consider the generating function</p>
+<p>$$G(x)=\sum_{n=0}^{\infty} F_{n} x^{n}$$</p>
+<p>We can manipulate this to take advantage of the recursion: we have</p>
+<p>$$G(x)-x G(x)-x^{2} G(x)=F_{0}+F_{1} x-F_{0} x+\sum_{n=2}^{\infty}\left(F_{n}-F_{n-1}-F_{n-2}\right) x^{n}=x .$$</p>
+<p>Thus $G(x)=x /\left(1-x-x^{2}\right)$. Using partial fractions and
+expanding each term as a geometric series, we find that</p>
+<p>$$G(x)=\sum_{n=0}^{\infty} \frac{1}{\sqrt{5}}\left(\left(\frac{1+\sqrt{5}}{2}\right)^{n}-\left(\frac{1-\sqrt{5}}{2}\right)^{n}\right) x^{n},$$</p>
+<p>and so
+$F_{n}=\frac{1}{\sqrt{5}}\left(\left(\frac{1+\sqrt{5}}{2}\right)^{n}-\left(\frac{1-\sqrt{5}}{2}\right)^{n}\right)$.</p>
+<p>In general, the generating function for any linear recurrence of the
+form</p>
+<p>$$A_{n}=c_{1} A_{n-1}+c_{2} A_{n-2}+\cdots+c_{k} A_{n-k}$$</p>
+<p>can be written as a rational function of $x$, obtained by multiplying it
+by the characteristic polynomial</p>
+<p>$$1-c_{1} x-c_{2} x^{2}-\cdots-c_{k} x^{k}$$</p>
+<p>and using the initial conditions to solve for the generating function.
+We can then use partial fraction decomposition and the geometric series
+formula to find an explicit formula for the $n$th coefficient.</p>
+<h1 id="exponential-generating-functions">Exponential generating functions</h1>
+<p>The exponential generating function for the sequence
+$\left{a_{i}\right}<em>{i=0}^{\infty}$ is the series
+$\sum</em>{n=0}^{\infty} \frac{a_{n}}{n !} x^{n}$. Their product behaves
+somewhat differently from that of ordinary generating functions:</p>
+<p>$$\left(\sum_{n=0}^{\infty} \frac{a_{n}}{n !} x^{n}\right) \cdot\left(\sum_{n=0}^{\infty} \frac{b_{n}}{n !} x^{n}\right)=\sum_{n=0}^{\infty} \frac{1}{n !}\left(\sum_{k=0}^{n}\left(\begin{array}{l}
+n \
+k
+\end{array}\right) a_{k} b_{n-k}\right) x^{n}$$</p>
+<p>We define $e^{x}, \sin (x)$, and $\cos (x)$ to be the exponential
+generating functions shown below. Interpreting these as formal power
+series, they satisfy all the trigonometric identities one would expect.</p>
+<p>- $e^{x}=\sum_{n=0}^{\infty} \frac{1}{n !} x^{n}$</p>
+<p>- $\sin (x)=\sum_{n=0}^{\infty}(-1)^{n} \frac{1}{(2 n+1) !} x^{2 n+1}$</p>
+<p>- $\cos (x)=\sum_{n=0}^{\infty}(-1)^{n} \frac{1}{(2 n) !} x^{2 n}$</p>
+<p>Exercise. Using the definition of $e^{x}$ as a formal power series, show
+that $e^{x} e^{y}=e^{x+y}$.</p>
+<h1 id="problems">Problems</h1>
+<div class="questions">
+<p>Find the generating function for each of the following sequences, and
+use it to find an explicit formula for $a_{n}$ :</p>
+<p>Prove that: $$\sum_{\substack{i+j=n \
+i, j \geq 0}}\left(\begin{array}{c}
+2 i \
+i
+\end{array}\right)\left(\begin{array}{c}
+2 j \
+j
+\end{array}\right)=4^{n}$$</p>
+<div class="solution">
+<p>The key here is realizing that this summation is the coefficient of
+$x^n$ in the multiplication of two identical generating functions for
+sequences, where each term $a_n={2n \choose n}$, so the generating
+function of the LHS is the square of the generating function for $a_n$.</p>
+<p>Assuming there exists $a \in \mathbb{R}$ and $n \in \mathbb{R}$ such
+that:<br>
+$\displaystyle (1+ax)^n=\sum_{n=0}^{\infty} {2n \choose n} x^n=\sum_{n=0}^{\infty} \frac{2n!}{n!n!} x^n$<br>
+Differentiating we get:
+$\displaystyle na(1+ax)^{n-1}=\sum_{n=1}^{\infty} \frac{2n!n}{n!n!} x^{n-1}$<br>
+Differentiating again:
+$\displaystyle n(n-1)a^2(1+ax)^{n-2}=\sum_{n=2}^{\infty} \frac{2n!n(n-1)}{n!n!} x^{n-2}$<br>
+$\implies$ $na=2$ and $n(n-1)a^2=12$ at $x=0$<br>
+$\implies$ $a=-4$ and $n=-1/2$<br>
+The generating function for $a_n={2n \choose n}$ is
+$f(x)=\frac{1}{\sqrt{1-4x}}$ and the generating function that we require
+is $f^{2}(x)=\frac{1}{1-4x}$</p>
+<p>But $\frac{1}{1-4x}=1+4x+(4x)^2+(4x)^3+\dots$, based on which we can
+show that the coefficient of $x^n$ is $4^n$</p>
+</div>
+<p>Find the number of subsets of ${1,2, \ldots, 2000}$, the sum of whose
+elements is divisible by 5 .</p>
+<div class="solution">
+<p><a href="https://math.stackexchange.com/questions/1618420/find-the-number-of-all-subsets-of-1-2-ldots-2015-with-n-elements-such">StackExchange
+Answer</a></p>
+</div>
+<p>Let $n$ be a positive integer. Find the number of polynomials $P(x)$
+with coefficients in ${0,1,2,3}$ such that $P(2)=n$.</p>
+<div class="solution">
+<p><a href="https://math.stackexchange.com/questions/3314422/find-the-number-of-polynomials-px-with-coefficients-0-1-2-3-such-that-p2">StackExchange
+Answer</a></p>
+</div>
+<p>Let $p$ be an odd prime. Find the number of subsets $A$ of
+${1,2, \ldots, 2 p}$ such that:</p>
+<ul>
+<li>
+<p>$A$ has exactly $p$ elements, and</p>
+</li>
+<li>
+<p>the sum of all the elements of $A$ is divisible by $p$.</p>
+</li>
+</ul>
+<div class="solution">
+<p><a href="https://math.stackexchange.com/questions/314788/let-p-be-an-odd-prime-number-how-many-p-element-subsets-of-1-2-3-4-ldo">StackExchange
+Answer</a></p>
+</div>
+</div>
+<p>$$\square \square \square \square \square \square \square \square \square \square \square \square \square \square \square$$</p></section>
+</div>
+
+
+  
+
+<nav class="paginator" aria-label="Article navigation">
+  
+  <a class="prev" href="/past-papers/zpc_27/" rel="prev">
+    <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>ZPC 27</span>
+  </a>
+  
+  
+  <a class="next" href="/past-papers/zpc_29/" rel="next">
+    <span>ZPC 29</span>
+    <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+  
+</nav>
+
+
+  
+
+
+</article>
+
+        </div><footer class="footer">
+  <p>&copy; 2026 <a href="http://localhost:1313/">ÉvaristeIIITDihh</a>
+    Powered by
+    <a href="https://gohugo.io/" rel="noopener" target="_blank">Hugo️️</a>
+    <a href="https://github.com/noneback/hugo-theme-spoon" rel="noopener" target="_blank">Spoon</a>
+️  </p>
+</footer>
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<a href="#top" aria-label="Go to top" title="Go to top" class="top-link" id="top-link" accesskey="g">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10.5376 22.7916C11.0152 22.7207 22.5795 21.1781 22.0978 10.4211C22.0536 9.43274 21.9303 8.53367 21.7387 7.71865M10.5376 22.7916C16.876 22.3728 20.0969 19.8899 21.5383 16.9142M10.5376 22.7916C9.7707 22.9055 8.97982 22.8964 8.19743 22.7725M21.7387 7.71865C21.4988 6.69828 21.1518 5.80967 20.7188 5.04257M21.7387 7.71865C22.6022 10.1105 23.0542 13.7848 21.5383 16.9142M20.7188 5.04257C17.1684 -1.24629 7.83127 0.632493 4.27577 5.04257C2.88063 6.77451 -0.0433281 11.1668 1.38159 16.6571C2.27481 20.0988 5.17269 22.2936 8.19743 22.7725M20.7188 5.04257C22.0697 6.9404 24.0299 11.3848 22.3541 15.4153M21.5383 16.9142C21.8737 16.4251 22.1428 15.9235 22.3541 15.4153M8.19743 22.7725C12.1971 23.4683 20.6281 22.971 22.3541 15.4153M14 10.945C13.3836 10.289 12.003 8.63215 11.2034 7.04814C11.1703 6.98257 11.0247 6.98456 10.9937 7.05061C10.5221 8.05496 9.07362 9.92941 8 10.945M11.0333 7.44444C10.9392 9.86549 11 15 12 17" stroke="currentColor" stroke-linecap="round"/>
+    </svg>
+</a>
+</main>
+    </body><script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.0.6/medium-zoom.min.js" integrity="sha512-N9IJRoc3LaP3NDoiGkcPa4gG94kapGpaA5Zq9/Dr04uf5TbLFU5q0o8AbRhLKUUlp8QFS2u7S+Yti0U7QtuZvQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script src="/main.min.ade2e4fbd285906f818d13c084f492ef94af39b04cf303b0f5fccb1489b8ed213efdfb7a8cb7d0c8c5870dfdb8d31184607b6fc876a619756cbb73f25cc73a02.js" integrity="sha512-reLk&#43;9KFkG&#43;BjRPAhPSS75SvObBM8wOw9fzLFIm47SE&#43;/ft6jLfQyMWHDf240xGEYHtvyHamGXVsu3PyXMc6Ag==" crossorigin="anonymous" defer></script>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZPC 30</title>
+    <meta charset="utf-8"><meta name="description" content="ZPC 30 - ÉvaristeIIITDihh">
+    <meta name="author" content="ÉvaristeIIITDihh">
+    <link rel="canonical" href="http://localhost:1313/past-papers/zpc_30/">
+
+    
+
+
+    <meta property="og:url" content="http://localhost:1313/past-papers/zpc_30/">
+	<meta property="og:site_name" content="ÉvaristeIIITDihh">
+	<meta property="og:title" content="ZPC 30">
+	<meta property="og:description" content="Website for ÉvaristeIIITDihh">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="past-papers">
+		<meta property="article:tag" content="Past-Paper">
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="ZPC 30">
+	<meta name="twitter:description" content="Website for ÉvaristeIIITDihh">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Past Papers",
+      "item": "http://localhost:1313/past-papers/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "ZPC 30",
+      "item": "http://localhost:1313/past-papers/zpc_30/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ZPC 30",
+  "name": "ZPC 30",
+  "description": "",
+  "keywords": [
+    "past-paper"
+  ],
+  "articleBody": " Please read the following instructions carefully before proceeding further:\nThe test is of 2 hours. It will end sharp at 8:00 pm.\nRelevant reading material for all the questions has been provided in the document itself.\nIf you are stuck on a question that you cannot figure out, move on. Nothing good ever comes out of being hung up on something.\nPlease feel free to contact the invigilators in case of any queries.\nWe will provide hints to questions in the last hour, depending on the participation and responses.\nAll the best. GL HF :)\nNote: We will only be working with simple undirected graphs (graphs which do not contain duplicate edges or self-loops).\nGraphs A graph can be defined as a pair $G=(V,E)$.\nThe elements of the set $V$ are called the vertices of the graph, and the elements of the set $E$ are called the edges of the graph. Every element of $E$ is a 2-element subset of $V$.\nThe following are examples of graphs, represented both diagrammatically and in notation,\nGraph G = (E, V) where E = {1, 2, 3}\nand V = {{1, 2}, {2, 3}, {3, 1}} Graph G = (V, E) where V = {a, b, c, d} and E = {{a, d}} Note that vertices of a graph may also be unlabeled:\nA graph without labels. If we want to represent this graph formally, we can simply assign our own labels to nodes.\nAs we can see, graphs are useful in scenarios where we need to represent a set of objects with a sense of between some pairs of those objects.\nWe could, for example, make a graph whose vertices are the set of people at a party, and an edge between two vertices could represent pairs of people who already know each other.\nNow we come to a popular area of research in graph theory, graph colorings.\nGraph colorings A coloring of a graph $G=(V,E)$ is a mapping $f:V \\rightarrow C$ where $C$ is a set of symbols or objects known as colors, where any two vertices sharing an edge must not be mapped to same color. More formally, for all ${v_1, v_2} \\in E, f(v_1) \\neq f(v_2)$.\nLet’s consider an example.\nSuppose we have a group of $n$ students sitting in a circle. We want to assign each student a team, red (denoted by $R$) or blue (denoted by $B$), such that no two students sitting next to each other share the same team.\nFor any given $n$, we can represent this scenario as a graph; more specifically $C_n$, the circular graph with $n$ nodes.\nConsider $n=8$.\nA 2-coloring of the graph C8. The $n=2k$ (even cycles) case is quite easy. We simply color one node red or blue, and keep filling all adjacent nodes with the opposite color.\nHowever, when $n = 2k+1$ (odd cycles), it is actually impossible to make a valid coloring using 2 colors.\nThere exists no 2-coloring of graph C3. As we can see in the figure above, an odd cycle of length 3 cannot be colored using 2 colors.\nConvince yourself that no odd cycle can have a coloring with 2 colors.\nHowever, all odd cycles can be colored using 3 colors. Let’s introduce another color, $G$. An odd cycle of length 5 can be colored using $R$, $B$ and $G$ as follows,\nA 3-coloring of graph C5. Chromatic Number The minimum number of colors required to make a valid coloring of a graph $G$ is called the chromatic number of $G$, often denoted as $\\chi(G)$.\nAs we have seen, graphs of type $C_{2k+1}$ (odd cycles) have chromatic number 3 ($\\chi(C_{2k+1}) = 3$ for all $k$) and graphs of type $C_{2k}$ (even cycles) have chromatic number 2 ($\\chi({C_{2k}}) = 2$ for all $k$).\nFor example, consider the complete graph on $n$ vertices, $K_n$, in which all pairs of nodes have an edge between each other.\n$K_5$ is illustrated below:\nThe complete graph of 5 vertices, K5. Graphs of type $K_n$ have chromatic number $n$, because all the nodes need to be of different colors.\nNote that if a graph can be colored using $k$ colors, it can also be colored using $k+1$ or $k+2$ (and so on) colors, because using all colors in the set of colors is not mandatory. Each node must have at least one color, so we cannot go lower than the chromatic number. Therefore, every valid $k$-coloring of a graph is also a valid $l$-coloring where $l\u003ek$.\nChromatic Polynomials What if we were given a graph $G$, and we wanted to construct a function which gives us the number of $k$-colorings of $G$ for any given $k$?\nTurns out we have a solution to this, called the chromatic polynomial of the graph $G$.\nThe chromatic polynomial $p_G(\\lambda)$ is a polynomial function in $\\lambda$: $$\\begin{gathered} p_G(\\lambda) = \\lambda^n + a_1 \\lambda^{n-1} + a_2\\lambda^{n-2} + \\cdots + a_n \\end{gathered}$$\nwhere $p_G(k)$ is the number of valid $k$-colorings of the graph $G$.\nConsider the example of $E_n$, the graph with $n$ nodes and no edges. What is the chromatic polynomial of this graph?\nSuppose we have $k$ colors. Each node has $k$ choices of colors independent of each other, since there are no edges. So the number of $k$-colorings of $E_n$ is $k^n$.\nSo, the chromatic polynomial for $E_n$ is $p_{E_n}(\\lambda) = \\lambda^n$.\nNow, consider the opposite of this graph, the complete graph $K_n$ which we discussed earlier. The chromatic polynomial of the complete graph $K_n$ is: $$\\begin{gathered} p_{K_n}(\\lambda) = \\lambda(\\lambda - 1)(\\lambda - 2)\\cdots(\\lambda - n + 1) \\end{gathered}$$\nHere’s how we came up with the chromatic polynomial of $K_n$:\nSince for $k=1,2,\\cdots,n-1$ there are no valid colorings, those $k$ must be zeroes of the polynomial.\nSuppose $k \\geq n$. Suppose we color the first node with color $c_1$ with $\\lambda$ choices. Then, the next node must be colored $c_2$ with $\\lambda - 1$ choices, and so on, which gives us the expression above that happens to have numbers from 1 to $n-1$ as its zeroes.\nWe’ll also look at a more formal and objective way to calculate the chromatic polynomial of a graph in the upcoming section.\nMake sure you understand everything by this point, ok? I know it’s a lot to take in if you have never dabbled in graph theory, but feel encouraged to ask a coordinator anything you’re unsure about. After all, the point is to learn something and have fun doing it!\nDeletion-Contraction Algorithm The deletion-contraction algorithm is an algorithm to compute the chromatic polynomial of a given graph.\nBefore we cover the formula, we need to introduce 2 new graph operations, edge deletion and edge contraction.\nEdge deletion Suppose $G = (V, E)$ is a graph with a non-empty edge set. Let $e \\in E$ be an edge of the graph $G$. The deletion $(G - e)$ is defined as the graph $G = (V, E - e)$.\nEssentially, we are removing the edge $e$ from the graph without affecting any other edges.\nOn the left: Graph K4. On the right: (K4 − {3, 4}). (To be painfully precise: {3,4} is not contained in the edge set of the right graph.) Edge contraction Suppose $G = (V, E)$ is a graph with a non-empty edge set. Let $e \\in E$ be an edge of the graph $G$. The contraction $(G \\backslash e)$ can be seen as the two vertices $v_1$ and $v_2$ connected by the edge into one vertex as follows:\nThe edge ${v_1, v_2}$ is removed from the edge set.\nAny edge $e’$ where $v_2 \\in e’$ is converted to $((e’ - {v_2}) \\cup v_1)$.\nThe node $v_2$ is removed from the graph.\nOn the left, an arbitrary graph G. On the right, (G ∖ {3, 4}). Nodes 3 and 4 are merged into 4. Statement of the Deletion-Contraction Algorithm Suppose we need to calculate the chromatic polynomial of a graph $G = (V, E)$.\nIf $E(G) = \\emptyset$, then $G$ is the empty graph of $\\abs{V}$ vertices, and its chromatic polynomial is $p_G(\\lambda) = \\lambda^{\\abs{V}}$.\nOtherwise, we inductively calculate the chromatic polynomial of $G$ as follows:\n$$\\begin{gathered} p_G(\\lambda) = p_{G - e}(\\lambda) - p_{G \\backslash e}(\\lambda) \\end{gathered}$$\nWhere $e$ is any edge in $G$.\nIntuition behind the formula Any valid coloring of $G$ is a valid coloring of $(G - e)$ (convince yourself why.)\nThe only colorings of $(G-e)$ which are not valid in $G$ are the colorings of $(G \\backslash e)$, when the color of $v_1$ and $v_2$ is the same in $G - e$. (convince yourself why.)\nProblems Given graph $G$ below:\nProve the following by induction on $n$:\nProve that for any $n \\geq 4$, two non-isomorphic graphs of $n$ nodes (graphs which cannot be the same if you rename the nodes) may have the same chromatic polynomial. (An explicit construction of both graphs is enough, you do not need to prove that they are not isomorphic.)\nSuppose you already know the chromatic polynomial of a graph with $n$ nodes, and its coefficients are stored in an array of size $n+1$. Write an algorithm to compute the chromatic number of the graph in $O(n \\log n)$ time (you don’t need to be too formal but there should be no ambiguity.)\nThe Mycielskian $\\text{My}(G)$ of a graph $G = (V, E)$ is defined as follows:\nLet $V = {v_1, v_2 \\cdots v_n}$ and $E = {e_1, e_2, \\cdots e_m}$.\nLet $W_1 = {w_1, w_2 \\cdots w_n}$ (a new vertex set of size $n$)\nLet $E_1 = \\bigcup_{e = {v_i, v_j} \\in E}({{v_i, w_j}, {w_i, v_j}})$\nLet $W_2 = {x}$ (another new vertex set of size 1)\nLet $E_2 = {{w_i, x} | w_i \\in W_1}$\n$\\text{My}(G) = (V \\cup W_1 \\cup W_2, E \\cup E_1 \\cup E_2))$\nWhat can you say about $\\chi(\\text{My}(G))$ if you know $\\chi(G)$? State the relation between both and reason why (again, no need to be too formal).\n$$\\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square \\square$$\n",
+  "wordCount" : "1665",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Evariste"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://localhost:1313/past-papers/zpc_30/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ÉvaristeIIITDihh",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "http://localhost:1313/sqrt.svg"
+    }
+  }
+}
+</script>
+    <link rel="icon" href="/sqrt.svg" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/sqrt.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css"
+    integrity="sha384-R4558gYOUz8mP9YWpZJjofhk+zx0AS11p36HnD2ZKj/6JR5z27gSSULCNHIRReVs" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"
+    integrity="sha384-z1fJDqw8ZApjGO3/unPWUPsIymfsJmyrDVWC8Tv/a1HeOtGmkwNd/7xUS0Xcnvsx"
+    crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-+XBljXPPiv+OzfbB3cVmLHf4hdUFHlWNZN5spNQ7rmHTXpd7WvJum6fIACpNNfIR"
+    crossorigin="anonymous"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+            
+            
+            delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\(', right: '\\)', display: false },
+                { left: '\\[', right: '\\]', display: true },
+                { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+                { left: "\\begin{align}", right: "\\end{align}", display: true },
+                { left: "\\begin{alignat}", right: "\\end{alignat}", display: true },
+                { left: "\\begin{gather}", right: "\\end{gather}", display: true },
+                { left: "\\begin{CD}", right: "\\end{CD}", display: true }
+            ],
+            
+            throwOnError: false,
+            trust: (context) => ['\\htmlId', '\\href'].includes(context.command),
+            macros: {
+                "\\eqref": "\\href{###1}{(\\text{#1})}",
+                "\\ref": "\\href{###1}{\\text{#1}}",
+                "\\label": "\\htmlId{#1}{}"
+            }
+        });
+    });
+</script>
+
+    
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
+
+    
+    
+    <link rel="stylesheet" href="/css/main.min.fdab5c22e7d9ea278f9db48a5435dc983ffff285438f6571e2f70abe4c437317.css" integrity="sha256-/atcIufZ6iePnbSKVDXcmD//8oVDj2Vx4vcKvkxDcxc=" crossorigin="anonymous" media="screen" />
+
+    <script>(()=>{var t="data-dark-mode",n=t||"data-dark-mode",s=window.matchMedia?.("(prefers-color-scheme: dark)").matches??!1,e=null;try{e=window.localStorage.getItem("theme")}catch{}e==="dark"||e===null&&s?(document.documentElement.setAttribute(n,""),document.documentElement.style.colorScheme="dark"):document.documentElement.style.colorScheme="light"})()</script>
+    </head>
+<body id="top">
+      <main class="wrapper"><nav class="navigation">
+    <section class="container">
+        <a class="navigation-brand" href="/">
+            Hom(É)
+        </a>
+        
+        <button class="menu-button float-right" id="menu-toggle" type="button"
+            aria-label="Toggle navigation menu" aria-controls="navigation-list" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="navigation-list" id="navigation-list">
+            
+            
+            <li class="navigation-item navigation-menu">
+                <a class="navigation-link" href="/blogs">blog</a>
+            </li>
+            
+            <li class="navigation-item navigation-menu">
+                <a class="navigation-link" href="/members">members</a>
+            </li>
+            
+            <li class="navigation-item navigation-menu">
+                <a class="navigation-link" href="/past-papers">past-papers</a>
+            </li>
+            
+            <li class="navigation-item navigation-menu">
+                <a class="navigation-link" href="/about">about</a>
+            </li>
+            
+            
+
+            <li class="navigation-item menu-separator">
+                <span>|</span>
+            </li>
+
+            
+            
+            <li class="navigation-item navigation-social">
+                <a class="navigation-link" href="https://github.com/username"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+            </li>
+            
+            
+
+            <li class="navigation-item navigation-dark">
+                <button id="mode" type="button" aria-label="Toggle light or dark theme" aria-pressed="false">
+                    <span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+                    <span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+                </button>
+            </li>
+
+            
+        </ul>
+        
+    </section>
+</nav>
+<div id="content">
+<article class="blog-single">
+  <header class="blog-title">
+    <h1>ZPC 30</h1>
+  </header>
+
+  <p class="blog-meta">
+  <small>
+    January 1, 1&nbsp;· 1665 words&nbsp;· 8 min</small>
+
+  <small>
+      
+      ·
+      
+      
+      <a href="http://localhost:1313/tags/past-paper/">Past-Paper</a>
+      
+    </small>
+  
+</p>
+
+
+  <div class="article-layout has-toc">
+  
+  <aside class="blog-toc" aria-label="Table of Contents">
+    
+<nav class="toc-container" aria-label="Table of Contents">
+    <details open>
+        <summary><strong>Table of Contents</strong></summary>
+        <div class="toc-content">
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#edge-deletion">Edge deletion</a></li>
+    <li><a href="#edge-contraction">Edge contraction</a></li>
+    <li><a href="#statement-of-the-deletion-contraction-algorithm">Statement of the Deletion-Contraction Algorithm</a></li>
+    <li><a href="#intuition-behind-the-formula">Intuition behind the formula</a></li>
+  </ul>
+</nav>
+        </div>
+    </details>
+</nav>
+
+
+  </aside>
+  
+
+  <section class="blog-content" data-enable-image-zoom="true"><hr>
+<p>Please read the following instructions carefully before proceeding
+further:</p>
+<ol>
+<li>
+<p>The test is of 2 hours. It will end <em>sharp</em> at <strong>8:00 pm</strong>.</p>
+</li>
+<li>
+<p>Relevant reading material for all the questions has been provided in
+the document itself.</p>
+</li>
+<li>
+<p>If you are stuck on a question that you cannot figure out, move on.
+Nothing good ever comes out of being hung up on something.</p>
+</li>
+<li>
+<p>Please feel free to contact the invigilators in case of any queries.</p>
+</li>
+<li>
+<p>We will provide hints to questions in the last hour, depending on
+the participation and responses.</p>
+</li>
+<li>
+<p>All the best. GL HF :)</p>
+</li>
+</ol>
+<p><strong>Note:</strong> We will only be working with simple undirected graphs (graphs
+which do not contain duplicate edges or self-loops).</p>
+<h1 id="graphs">Graphs</h1>
+<p>A graph can be defined as a pair $G=(V,E)$.</p>
+<p>The elements of the set $V$ are called the <em>vertices</em> of the graph, and
+the elements of the set $E$ are called the <em>edges</em> of the graph. Every
+element of $E$ is a 2-element subset of $V$.</p>
+<p>The following are examples of graphs, represented both diagrammatically
+and in notation,</p>
+<figure>
+<figcaption>Graph <span
+class="math inline"><em>G</em> = (<em>E</em>, <em>V</em>)</span> where
+<span class="math inline"><em>E</em> = {1, 2, 3}</span><br />
+and <span
+class="math inline"><em>V</em> = {{1, 2}, {2, 3}, {3, 1}}</span></figcaption>
+</figure>
+<figure>
+<figcaption>Graph <span
+class="math inline"><em>G</em> = (<em>V</em>, <em>E</em>)</span> where
+<span
+class="math inline"><em>V</em> = {<em>a</em>, <em>b</em>, <em>c</em>, <em>d</em>}</span>
+and <span
+class="math inline"><em>E</em> = &#123;&#123;<em>a</em>, <em>d</em>}}</span></figcaption>
+</figure>
+<p>Note that vertices of a graph may also be unlabeled:</p>
+<figure>
+<figcaption>A graph without labels.</figcaption>
+</figure>
+<p>If we want to represent this graph formally, we can simply assign our
+own labels to nodes.</p>
+<p>As we can see, graphs are useful in scenarios where we need to represent
+a set of objects with a sense of between some pairs of those objects.</p>
+<p>We could, for example, make a graph whose vertices are the set of people
+at a party, and an edge between two vertices could represent pairs of
+people who already know each other.</p>
+<p>Now we come to a popular area of research in graph theory, graph
+colorings.</p>
+<h1 id="graph-colorings">Graph colorings</h1>
+<p>A <em>coloring</em> of a graph $G=(V,E)$ is a mapping $f:V \rightarrow C$ where
+$C$ is a set of symbols or objects known as <em>colors</em>, where any two
+vertices sharing an edge must not be mapped to same <em>color</em>. More
+formally, for all ${v_1, v_2} \in E, f(v_1) \neq f(v_2)$.</p>
+<p>Let’s consider an example.</p>
+<p>Suppose we have a group of $n$ students sitting in a circle. We want to
+assign each student a <em>team</em>, <strong>red</strong> (denoted by $R$) or <strong>blue</strong>
+(denoted by $B$), such that no two students sitting next to each other
+share the same team.</p>
+<p>For any given $n$, we can represent this scenario as a graph; more
+specifically $C_n$, the <strong>circular graph</strong> with $n$ nodes.</p>
+<p>Consider $n=8$.</p>
+<figure>
+<figcaption>A 2-coloring of the graph <span
+class="math inline"><em>C</em><sub>8</sub></span>.</figcaption>
+</figure>
+<p>The $n=2k$ (even cycles) case is quite easy. We simply color one node
+red or blue, and keep filling all adjacent nodes with the opposite
+color.</p>
+<p><strong>However, when $n = 2k+1$ (odd cycles), it is actually impossible to
+make a valid coloring using 2 colors.</strong></p>
+<figure>
+<figcaption>There exists no 2-coloring of graph <span
+class="math inline"><em>C</em><sub>3</sub></span>.</figcaption>
+</figure>
+<p>As we can see in the figure above, an odd cycle of length 3 cannot be
+colored using 2 colors.</p>
+<p><strong>Convince yourself that no odd cycle can have a coloring with 2
+colors.</strong></p>
+<p>However, all odd cycles can be colored using 3 colors. Let’s introduce
+another color, $G$. An odd cycle of length 5 can be colored using $R$,
+$B$ and $G$ as follows,</p>
+<figure>
+<figcaption>A 3-coloring of graph <span
+class="math inline"><em>C</em><sub>5</sub></span>.</figcaption>
+</figure>
+<h1 id="chromatic-number">Chromatic Number</h1>
+<p>The minimum number of colors required to make a valid coloring of a
+graph $G$ is called the <strong>chromatic number</strong> of $G$, often denoted as
+$\chi(G)$.</p>
+<p>As we have seen, graphs of type $C_{2k+1}$ (odd cycles) have chromatic
+number 3 ($\chi(C_{2k+1}) = 3$ for all $k$) and graphs of type $C_{2k}$
+(even cycles) have chromatic number 2 ($\chi({C_{2k}}) = 2$ for all
+$k$).</p>
+<p>For example, consider the complete graph on $n$ vertices, $K_n$, in
+which all pairs of nodes have an edge between each other.</p>
+<p>$K_5$ is illustrated below:</p>
+<figure>
+<figcaption>The complete graph of 5 vertices, <span
+class="math inline"><em>K</em><sub>5</sub></span>.</figcaption>
+</figure>
+<p>Graphs of type $K_n$ have chromatic number $n$, because all the nodes
+need to be of different colors.</p>
+<p><strong>Note that if a graph can be colored using $k$ colors, it can also be
+colored using $k+1$ or $k+2$ (and so on) colors, because using all
+colors in the set of colors is not mandatory. Each node must have at
+least one color, so we cannot go lower than the chromatic number.
+Therefore, every valid $k$-coloring of a graph is also a valid
+$l$-coloring where $l&gt;k$</strong>.</p>
+<h1 id="chromatic-polynomials">Chromatic Polynomials</h1>
+<p>What if we were given a graph $G$, and we wanted to construct a function
+which gives us the number of $k$-colorings of $G$ for any given $k$?</p>
+<p>Turns out we have a solution to this, called the <strong>chromatic
+polynomial</strong> of the graph $G$.</p>
+<p>The chromatic polynomial $p_G(\lambda)$ is a polynomial function in
+$\lambda$: $$\begin{gathered}
+p_G(\lambda) = \lambda^n + a_1 \lambda^{n-1} + a_2\lambda^{n-2} + \cdots + a_n
+\end{gathered}$$</p>
+<p>where $p_G(k)$ is the number of valid $k$-colorings of the graph $G$.</p>
+<p>Consider the example of $E_n$, the graph with $n$ nodes and <em>no edges</em>.
+What is the chromatic polynomial of this graph?</p>
+<p>Suppose we have $k$ colors. Each node has $k$ choices of colors
+independent of each other, since there are no edges. So the number of
+$k$-colorings of $E_n$ is $k^n$.</p>
+<p>So, the chromatic polynomial for $E_n$ is
+$p_{E_n}(\lambda) = \lambda^n$.</p>
+<p>Now, consider the opposite of this graph, the complete graph $K_n$ which
+we discussed earlier. <strong>The chromatic polynomial of the complete graph
+$K_n$ is:</strong> $$\begin{gathered}
+p_{K_n}(\lambda) = \lambda(\lambda - 1)(\lambda - 2)\cdots(\lambda - n + 1)
+\end{gathered}$$</p>
+<p>Here’s how we came up with the chromatic polynomial of $K_n$:</p>
+<ul>
+<li>
+<p>Since for $k=1,2,\cdots,n-1$ there are no valid colorings, those $k$
+must be zeroes of the polynomial.</p>
+</li>
+<li>
+<p>Suppose $k \geq n$. Suppose we color the first node with color $c_1$
+with $\lambda$ choices. Then, the next node must be colored $c_2$ with
+$\lambda - 1$ choices, and so on, which gives us the expression above
+that <em>happens to have</em> numbers from 1 to $n-1$ as its zeroes.</p>
+</li>
+</ul>
+<p>We’ll also look at a more formal and objective way to calculate the
+chromatic polynomial of a graph in the upcoming section.</p>
+<p><strong>Make sure you understand everything by this point, ok? I know it’s a
+lot to take in if you have never dabbled in graph theory, but feel
+encouraged to ask a coordinator anything you’re unsure about. After all,
+the point is to learn something and have fun doing it!</strong></p>
+<h1 id="deletion-contraction-algorithm">Deletion-Contraction Algorithm</h1>
+<p>The deletion-contraction algorithm is an algorithm to compute the
+chromatic polynomial of a given graph.</p>
+<p>Before we cover the formula, we need to introduce 2 new graph
+operations, <strong>edge deletion</strong> and <strong>edge contraction</strong>.</p>
+<h2 id="edge-deletion">Edge deletion</h2>
+<p>Suppose $G = (V, E)$ is a graph with a non-empty edge set. Let $e \in E$
+be an edge of the graph $G$. The deletion $(G - e)$ is defined as the
+graph $G = (V, E - e)$.</p>
+<p>Essentially, we are removing the edge $e$ from the graph without
+affecting any other edges.</p>
+<figure>
+<figcaption>On the left: Graph <span
+class="math inline"><em>K</em><sub>4</sub></span>. On the right: <span
+class="math inline">(<em>K</em><sub>4</sub> − {3, 4})</span>. (To be
+painfully precise: {3,4} is not contained in the edge set of the right
+graph.)</figcaption>
+</figure>
+<h2 id="edge-contraction">Edge contraction</h2>
+<p>Suppose $G = (V, E)$ is a graph with a non-empty edge set. Let $e \in E$
+be an edge of the graph $G$. The contraction $(G \backslash e)$ can be
+seen as the two vertices $v_1$ and $v_2$ connected by the edge into one
+vertex as follows:</p>
+<ol>
+<li>
+<p>The edge ${v_1, v_2}$ is removed from the edge set.</p>
+</li>
+<li>
+<p>Any edge $e&rsquo;$ where $v_2 \in e&rsquo;$ is converted to
+$((e&rsquo; - {v_2}) \cup v_1)$.</p>
+</li>
+<li>
+<p>The node $v_2$ is removed from the graph.</p>
+</li>
+</ol>
+<figure>
+<figcaption>On the left, an arbitrary graph <span
+class="math inline"><em>G</em></span>. On the right, <span
+class="math inline">(<em>G</em> ∖ {3, 4})</span>. Nodes 3 and 4 are
+merged into 4.</figcaption>
+</figure>
+<h2 id="statement-of-the-deletion-contraction-algorithm">Statement of the Deletion-Contraction Algorithm</h2>
+<p>Suppose we need to calculate the chromatic polynomial of a graph
+$G = (V, E)$.</p>
+<p>If $E(G) = \emptyset$, then $G$ is the empty graph of $\abs{V}$
+vertices, and its chromatic polynomial is
+$p_G(\lambda) = \lambda^{\abs{V}}$.</p>
+<p>Otherwise, we inductively calculate the chromatic polynomial of $G$ as
+follows:</p>
+<p>$$\begin{gathered}
+p_G(\lambda) = p_{G - e}(\lambda) - p_{G \backslash e}(\lambda)
+\end{gathered}$$</p>
+<p>Where $e$ is any edge in $G$.</p>
+<h2 id="intuition-behind-the-formula">Intuition behind the formula</h2>
+<ul>
+<li>
+<p>Any valid coloring of $G$ is a valid coloring of $(G - e)$ (convince
+yourself why.)</p>
+</li>
+<li>
+<p>The only colorings of $(G-e)$ which are not valid in $G$ are the
+colorings of $(G \backslash e)$, when the color of $v_1$ and $v_2$ is
+the same in $G - e$. (convince yourself why.)</p>
+</li>
+</ul>
+<h1 id="problems">Problems</h1>
+<div class="questions">
+<p>Given graph $G$ below:</p>
+<figure>
+</figure>
+<p>Prove the following by induction on $n$:</p>
+<p>Prove that for any $n \geq 4$, two non-isomorphic graphs of $n$ nodes
+(graphs which cannot be the same if you rename the nodes) may have the
+same chromatic polynomial. (An explicit construction of both graphs is
+enough, you do not need to prove that they are not isomorphic.)</p>
+<p>Suppose you already know the chromatic polynomial of a graph with $n$
+nodes, and its coefficients are stored in an array of size $n+1$. Write
+an algorithm to compute the chromatic number of the graph in
+$O(n \log n)$ time (you don’t need to be too formal but there should be
+no ambiguity.)</p>
+<p>The <em>Mycielskian</em> $\text{My}(G)$ of a graph $G = (V, E)$ is defined as
+follows:</p>
+<ul>
+<li>
+<p>Let $V = {v_1, v_2 \cdots v_n}$ and $E = {e_1, e_2, \cdots e_m}$.</p>
+</li>
+<li>
+<p>Let $W_1 = {w_1, w_2 \cdots w_n}$ (a new vertex set of size $n$)</p>
+</li>
+<li>
+<p>Let
+$E_1 = \bigcup_{e = {v_i, v_j} \in E}({{v_i, w_j}, {w_i, v_j}})$</p>
+</li>
+<li>
+<p>Let $W_2 = {x}$ (another new vertex set of size 1)</p>
+</li>
+<li>
+<p>Let $E_2 = {{w_i, x} | w_i \in W_1}$</p>
+</li>
+<li>
+<p>$\text{My}(G) = (V \cup W_1 \cup W_2, E \cup E_1 \cup E_2))$</p>
+</li>
+</ul>
+<p>What can you say about $\chi(\text{My}(G))$ if you know $\chi(G)$? State
+the relation between both and reason why (again, no need to be too
+formal).</p>
+</div>
+<p>$$\square \square \square \square \square \square \square \square \square \square \square \square \square \square \square$$</p></section>
+</div>
+
+
+  
+
+<nav class="paginator" aria-label="Article navigation">
+  
+  <a class="prev" href="/past-papers/zpc_29/" rel="prev">
+    <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>ZPC 29</span>
+  </a>
+  
+  
+</nav>
+
+
+  
+
+
+</article>
+
+        </div><footer class="footer">
+  <p>&copy; 2026 <a href="http://localhost:1313/">ÉvaristeIIITDihh</a>
+    Powered by
+    <a href="https://gohugo.io/" rel="noopener" target="_blank">Hugo️️</a>
+    <a href="https://github.com/noneback/hugo-theme-spoon" rel="noopener" target="_blank">Spoon</a>
+️  </p>
+</footer>
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<a href="#top" aria-label="Go to top" title="Go to top" class="top-link" id="top-link" accesskey="g">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10.5376 22.7916C11.0152 22.7207 22.5795 21.1781 22.0978 10.4211C22.0536 9.43274 21.9303 8.53367 21.7387 7.71865M10.5376 22.7916C16.876 22.3728 20.0969 19.8899 21.5383 16.9142M10.5376 22.7916C9.7707 22.9055 8.97982 22.8964 8.19743 22.7725M21.7387 7.71865C21.4988 6.69828 21.1518 5.80967 20.7188 5.04257M21.7387 7.71865C22.6022 10.1105 23.0542 13.7848 21.5383 16.9142M20.7188 5.04257C17.1684 -1.24629 7.83127 0.632493 4.27577 5.04257C2.88063 6.77451 -0.0433281 11.1668 1.38159 16.6571C2.27481 20.0988 5.17269 22.2936 8.19743 22.7725M20.7188 5.04257C22.0697 6.9404 24.0299 11.3848 22.3541 15.4153M21.5383 16.9142C21.8737 16.4251 22.1428 15.9235 22.3541 15.4153M8.19743 22.7725C12.1971 23.4683 20.6281 22.971 22.3541 15.4153M14 10.945C13.3836 10.289 12.003 8.63215 11.2034 7.04814C11.1703 6.98257 11.0247 6.98456 10.9937 7.05061C10.5221 8.05496 9.07362 9.92941 8 10.945M11.0333 7.44444C10.9392 9.86549 11 15 12 17" stroke="currentColor" stroke-linecap="round"/>
+    </svg>
+</a>
+</main>
+    </body><script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.0.6/medium-zoom.min.js" integrity="sha512-N9IJRoc3LaP3NDoiGkcPa4gG94kapGpaA5Zq9/Dr04uf5TbLFU5q0o8AbRhLKUUlp8QFS2u7S+Yti0U7QtuZvQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script src="/main.min.ade2e4fbd285906f818d13c084f492ef94af39b04cf303b0f5fccb1489b8ed213efdfb7a8cb7d0c8c5870dfdb8d31184607b6fc876a619756cbb73f25cc73a02.js" integrity="sha512-reLk&#43;9KFkG&#43;BjRPAhPSS75SvObBM8wOw9fzLFIm47SE&#43;/ft6jLfQyMWHDf240xGEYHtvyHamGXVsu3PyXMc6Ag==" crossorigin="anonymous" defer></script>
+</html>
